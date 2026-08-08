@@ -1,0 +1,4 @@
+shadcn-template/.git
+shadcn-template/dist
+shadcn-template/node_modules
+**/.DS_Store
