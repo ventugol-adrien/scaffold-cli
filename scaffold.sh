@@ -9,8 +9,12 @@ case "${1:-}" in
     shift
     exec "$SCRIPT_DIRECTORY/scaffold-frontend.sh" "$@"
     ;;
+  python)
+    shift
+    exec "$SCRIPT_DIRECTORY/scaffold-python.sh" "$@"
+    ;;
   *)
-    printf "Usage: %s frontend [options]\n" "$0"
+    printf "Usage: %s {frontend|python} [options]\n" "$0"
     exit 1
     ;;
 esac
