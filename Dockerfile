@@ -7,10 +7,10 @@ RUN apt-get update \
   && chown node:node /workspace \
   && chmod 1777 /tmp/npm-cache
 
-COPY scaffold.sh electronMain.cjs /opt/scaffold-cli/
+COPY scaffold.sh scaffold-frontend.sh electronMain.cjs /opt/scaffold-cli/
 COPY shadcn-template/src/ /opt/scaffold-cli/shadcn-template/src/
 
-RUN chmod +x /opt/scaffold-cli/scaffold.sh
+RUN chmod +x /opt/scaffold-cli/scaffold.sh /opt/scaffold-cli/scaffold-frontend.sh
 
 ENV SCAFFOLD_CONTAINER=true \
   npm_config_cache=/tmp/npm-cache

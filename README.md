@@ -3,14 +3,34 @@
 Create a Vite React TypeScript project with optional Tailwind, shadcn/ui,
 Electron, and Capacitor setup.
 
+The top-level `scaffold` scripts dispatch subcommands to implementation
+scripts. `frontend` is currently the supported subcommand.
+
+On macOS, Linux, or WSL:
+
 ```sh
 ./scaffold.sh \
+  frontend \
   -d /path/to/project \
   -b vite \
   -f react \
   -l typescript \
   -t -s
 ```
+
+On Windows PowerShell:
+
+```powershell
+./scaffold.ps1 frontend `
+  -Directory "C:\path\to\project" `
+  -Bundler vite `
+  -Framework react `
+  -Language typescript `
+  -Tailwind -Shadcn
+```
+
+The callers are `scaffold.sh` and `scaffold.ps1`; the frontend
+implementations are `scaffold-frontend.sh` and `scaffold-frontend.ps1`.
 
 ## Options
 
@@ -58,6 +78,7 @@ docker run --rm -it \
   --user "$(id -u):$(id -g)" \
   -v "$PWD:/workspace" \
   frontend-scaffold \
+  frontend \
   -d /workspace/my-project \
   -b vite \
   -f react \
